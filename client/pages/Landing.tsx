@@ -162,3 +162,18 @@ const steps = [
   { title: "Invite Team Members", desc: "Assign members with auto-generated credentials." },
   { title: "Monitor & Act", desc: "Use dashboard, alerts, and exports to stay ahead." },
 ];
+
+const useCases = [
+  { title: "Brand monitoring", desc: "Track sentiment and volume for your brand, products, and competitors." },
+  { title: "Crisis management", desc: "Detect spikes in negative sentiment and coordinate fast responses." },
+  { title: "Product feedback", desc: "Spot trending issues (battery, shipping, app crashes) in real-time." },
+  { title: "Campaign tracking", desc: "Measure hashtag performance and audience reaction across platforms." },
+  { title: "Support triage", desc: "Find and prioritize customers needing help on social channels." },
+  { title: "Market research", desc: "Discover emerging topics and keywords across communities." },
+];
+
+const testimonials = [
+  { name: "Alex Chen", role: "Marketing Lead", quote: "We caught issues before they blew up and saved a launch." },
+  { name: "Priya Patel", role: "CX Manager", quote: "The live feed and alerts help our team act within minutes." },
+  { name: "Sam Johnson", role: "Product Ops", quote: "Trends + keywords made sprint planning much smarter." },
+];
