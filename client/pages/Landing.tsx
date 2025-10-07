@@ -127,6 +127,20 @@ export default function Landing() {
         </section>
       </main>
 
+      <section id="testimonials" className="py-16 bg-secondary/40">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <h2 className="text-2xl font-bold">What teams say</h2>
+          <div className="mt-6 grid md:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div key={t.name} className="rounded-xl border border-border bg-white dark:bg-card p-5">
+                <p className="text-sm">“{t.quote}”</p>
+                <div className="mt-3 text-sm text-muted-foreground">— {t.name}, {t.role}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <footer className="py-10 text-center text-sm text-muted-foreground">
         © {new Date().getFullYear()} Sentimind. All rights reserved.
       </footer>
