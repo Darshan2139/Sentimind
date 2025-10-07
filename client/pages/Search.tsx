@@ -59,9 +59,9 @@ export default function SearchPage() {
                   <div className="text-sm mt-1">{m.text}</div>
                   <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="px-2 py-0.5 rounded bg-muted/60 border border-border">{m.sentimentLabel}</span>
-                    <span>❤ {m.engagement.likes}</span>
-                    <span>↗ {m.engagement.shares}</span>
-                    <span>💬 {m.engagement.comments}</span>
+                    <span>Likes: {m.engagement.likes}</span>
+                    <span>Shares: {m.engagement.shares}</span>
+                    <span>Comments: {m.engagement.comments}</span>
                   </div>
                 </div>
               </div>
