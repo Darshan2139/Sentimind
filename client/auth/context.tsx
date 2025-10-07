@@ -60,6 +60,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("auth.user", JSON.stringify(data.company));
   };
 
+  const updateUser = (partial: any) => {
+    setState((s) => {
+      const next = { ...s, user: { ...(s.user || {}), ...partial } };
+      localStorage.setItem("auth.user", JSON.stringify(next.user));
+      return next;
+    });
+  };
+
   const logout = () => {
     localStorage.removeItem("auth.token");
     localStorage.removeItem("auth.role");
@@ -67,7 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setState({ token: null, role: null, user: null });
   };
 
-  const value = useMemo(() => ({ state, login, registerCompany, logout }), [state]);
+  const value = useMemo(() => ({ state, login, registerCompany, updateUser, logout }), [state]);
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }
 
