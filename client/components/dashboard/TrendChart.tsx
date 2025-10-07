@@ -14,6 +14,7 @@ import { api } from "@/api/client";
 import type { TrendsResponse } from "@shared/api";
 
 ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend, Filler);
+ChartJS.defaults.font.family = "Plus Jakarta Sans, Inter, system-ui";
 
 export function TrendChart() {
   const [data, setData] = useState<TrendsResponse | null>(null);
@@ -47,6 +48,7 @@ export function TrendChart() {
                 borderColor: "rgba(16,185,129,0.8)",
                 tension: 0.35,
                 pointRadius: 0,
+                borderWidth: 2,
               },
               {
                 label: "Neutral",
@@ -56,6 +58,7 @@ export function TrendChart() {
                 borderColor: "rgba(100,116,139,0.7)",
                 tension: 0.35,
                 pointRadius: 0,
+                borderWidth: 2,
               },
               {
                 label: "Negative",
@@ -65,6 +68,7 @@ export function TrendChart() {
                 borderColor: "rgba(244,63,94,0.85)",
                 tension: 0.35,
                 pointRadius: 0,
+                borderWidth: 2,
               },
             ],
           }}
@@ -73,6 +77,7 @@ export function TrendChart() {
             maintainAspectRatio: false,
             interaction: { intersect: false, mode: "index" as const },
             plugins: { legend: { display: true } },
+            animations: { radius: { duration: 400 }, tension: { duration: 600 } },
             scales: {
               x: { grid: { display: false } },
               y: { grid: { color: "rgba(148,163,184,0.1)" } },
