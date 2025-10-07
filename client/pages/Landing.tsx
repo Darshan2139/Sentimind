@@ -125,7 +125,7 @@ const features = [
   { icon: <Brain className="h-5 w-5" />, title: "AI Sentiment", desc: "Accurate sentiment scoring and topic extraction." },
   { icon: <TrendingUp className="h-5 w-5" />, title: "Trends & Keywords", desc: "Track spikes, trending hashtags, and growth." },
   { icon: <Bell className="h-5 w-5" />, title: "Smart Alerts", desc: "Threshold, spikes, and keyword growth notifications." },
-  { icon: <BarChart3 className="h-5 w-5" />, title: "Exportable Reports", desc: "Generate CSV today; PDF/PPTX coming soon." },
+  { icon: <BarChart3 className="h-5 w-5" />, title: "Exportable Reports", desc: "Generate CSV reports." },
   { icon: <Shield className="h-5 w-5" />, title: "RBAC", desc: "Company owners and assigned team members with secure access." },
 ];
 
