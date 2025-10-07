@@ -4,7 +4,7 @@ import { useAuth } from "@/auth/context";
 import { useEffect, useState } from "react";
 
 export default function SettingsPage() {
-  const { state, logout } = useAuth();
+  const { state, logout, updateUser } = useAuth();
   const [name, setName] = useState<string>(state.user?.name || "");
   const [email, setEmail] = useState<string>(state.user?.email || "");
   const [compact, setCompact] = useState<boolean>(() => localStorage.getItem("prefs.compact") === "1");
