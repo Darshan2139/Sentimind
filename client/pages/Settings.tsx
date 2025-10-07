@@ -54,6 +54,10 @@ export default function SettingsPage() {
           </div>
         </section>
 
+        <div>
+          <a href="/dashboard" className="inline-block mb-2 px-3 py-2 rounded-md border hover:bg-muted/60">Go to Dashboard</a>
+        </div>
+
         <section className="rounded-xl border border-border bg-card/60 backdrop-blur p-6">
           <h2 className="font-semibold">Account</h2>
           <div className="mt-3 grid sm:grid-cols-2 gap-3">
