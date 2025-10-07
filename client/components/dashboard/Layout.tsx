@@ -1,9 +1,11 @@
-import { ReactNode, useMemo } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { ReactNode } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Home, Search, Bell, TrendingUp, Users, Settings } from "lucide-react";
+import { Home, Search as SearchIcon, Bell, TrendingUp, Users, Settings, User } from "lucide-react";
 import { ModeToggle } from "@/components/ModeToggle";
 import { BackButton } from "@/components/BackButton";
+import { useAuth } from "@/auth/context";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 const navItems = [
   { to: "/", label: "Overview", icon: <Home className="h-4 w-4" /> },
@@ -16,6 +18,8 @@ const navItems = [
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const { state, logout } = useAuth();
+  const nav = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/40 text-foreground">
@@ -28,17 +32,12 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="flex-1 max-w-xl">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 placeholder="Search brands, products, hashtags..."
                 className="w-full h-10 rounded-md bg-muted/50 border border-border pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
               />
             </div>
-          </div>
-          <div className="hidden lg:flex items-center gap-4 ml-6">
-            {navItems.map((item) => (
-              <Link key={item.to} to={item.to} className={cn("text-sm hover:text-primary", pathname === item.to ? "text-primary" : "text-muted-foreground")}>{item.label}</Link>
-            ))}
           </div>
           <div className="flex items-center gap-3 ml-auto">
             <button className="relative h-9 w-9 grid place-items-center rounded-md hover:bg-muted/60 border border-border">
@@ -46,9 +45,24 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               <span className="absolute -top-1 -right-1 h-4 w-4 text-[10px] grid place-items-center rounded-full bg-primary text-primary-foreground">3</span>
             </button>
             <ModeToggle />
-            <Link to="/auth" className="hidden sm:block px-3 py-1.5 rounded-md border hover:bg-muted/60">Sign in</Link>
-            <Link to="/dashboard" className="hidden sm:block px-3 py-1.5 rounded-md bg-primary text-primary-foreground hover:opacity-90">Dashboard</Link>
-            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-primary/20 to-accent/40 border border-border" />
+            {state.token ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="h-9 w-9 rounded-full bg-gradient-to-tr from-primary/20 to-accent/40 border border-border grid place-items-center">
+                    <User className="h-4 w-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuItem onClick={() => nav("/account")}>Team & Members</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => nav("/settings")}>Settings</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => { logout(); nav("/auth"); }}>Logout</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link to="/auth" className="px-3 py-1.5 rounded-md border hover:bg-muted/60">Sign in</Link>
+            )}
           </div>
         </div>
       </header>
