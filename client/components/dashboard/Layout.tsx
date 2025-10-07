@@ -9,7 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 
 const navItems = [
   { to: "/", label: "Overview", icon: <Home className="h-4 w-4" /> },
-  { to: "/search", label: "Search & Monitor", icon: <Search className="h-4 w-4" /> },
+  { to: "/search", label: "Search & Monitor", icon: <SearchIcon className="h-4 w-4" /> },
   { to: "/alerts", label: "Alerts & Reports", icon: <Bell className="h-4 w-4" /> },
   { to: "/trends", label: "Historical Trends", icon: <TrendingUp className="h-4 w-4" /> },
   { to: "/account", label: "Account / Team", icon: <Users className="h-4 w-4" /> },
