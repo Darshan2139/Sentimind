@@ -13,11 +13,13 @@ const AuthCtx = createContext<{
   state: AuthState;
   login: (email: string, password: string) => Promise<void>;
   registerCompany: (companyName: string, email: string, password: string) => Promise<void>;
+  updateUser: (partial: any) => void;
   logout: () => void;
 }>({
   state: { token: null, role: null, user: null },
   async login() {},
   async registerCompany() {},
+  updateUser() {},
   logout() {},
 });
 
