@@ -25,7 +25,7 @@ export default function SettingsPage() {
 
   const saveAccount = () => {
     const user = { ...(state.user || {}), name, email };
-    localStorage.setItem("auth.user", JSON.stringify(user));
+    updateUser(user);
     alert("Saved");
   };
 
