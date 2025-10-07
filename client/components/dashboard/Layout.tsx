@@ -1,14 +1,16 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { Home, Search, Bell, TrendingUp, Users, Settings } from "lucide-react";
+import { ModeToggle } from "@/components/ModeToggle";
 
 const navItems = [
-  { to: "/", label: "Overview", icon: "🏠" },
-  { to: "/search", label: "Search & Monitor", icon: "🔎" },
-  { to: "/alerts", label: "Alerts & Reports", icon: "🔔" },
-  { to: "/trends", label: "Historical Trends", icon: "📈" },
-  { to: "/account", label: "Account / Team", icon: "👥" },
-  { to: "/settings", label: "Settings", icon: "⚙️" },
+  { to: "/", label: "Overview", icon: <Home className="h-4 w-4" /> },
+  { to: "/search", label: "Search & Monitor", icon: <Search className="h-4 w-4" /> },
+  { to: "/alerts", label: "Alerts & Reports", icon: <Bell className="h-4 w-4" /> },
+  { to: "/trends", label: "Historical Trends", icon: <TrendingUp className="h-4 w-4" /> },
+  { to: "/account", label: "Account / Team", icon: <Users className="h-4 w-4" /> },
+  { to: "/settings", label: "Settings", icon: <Settings className="h-4 w-4" /> },
 ];
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
@@ -24,18 +26,19 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
           <div className="flex-1 max-w-xl">
             <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 placeholder="Search brands, products, hashtags..."
                 className="w-full h-10 rounded-md bg-muted/50 border border-border pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
               />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">🔎</span>
             </div>
           </div>
           <div className="flex items-center gap-3 ml-auto">
-            <button className="relative h-9 w-9 grid place-items-center rounded-md hover:bg-muted/60">
-              <span className="text-lg">🔔</span>
+            <button className="relative h-9 w-9 grid place-items-center rounded-md hover:bg-muted/60 border border-border">
+              <Bell className="h-4 w-4" />
               <span className="absolute -top-1 -right-1 h-4 w-4 text-[10px] grid place-items-center rounded-full bg-primary text-primary-foreground">3</span>
             </button>
+            <ModeToggle />
             <Link to="/auth" className="hidden sm:block px-3 py-1.5 rounded-md border hover:bg-muted/60">Sign in</Link>
             <Link to="/dashboard" className="hidden sm:block px-3 py-1.5 rounded-md bg-primary text-primary-foreground hover:opacity-90">Dashboard</Link>
             <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-primary/20 to-accent/40 border border-border" />
@@ -54,7 +57,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                   pathname === item.to ? "bg-muted/80" : ""
                 )}
               >
-                <span>{item.icon}</span>
+                {item.icon}
                 <span>{item.label}</span>
               </Link>
             ))}
