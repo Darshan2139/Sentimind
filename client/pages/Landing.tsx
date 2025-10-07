@@ -23,6 +23,18 @@ export default function Landing() {
       <main>
         <section className="relative overflow-hidden">
           <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full blur-3xl bg-primary/20"
+            animate={{ scale: [1, 1.1, 1] }}
+            transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }}
+          />
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full blur-3xl bg-accent/20"
+            animate={{ scale: [1, 1.15, 1] }}
+            transition={{ repeat: Infinity, duration: 14, ease: "easeInOut", delay: 0.5 }}
+          />
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
@@ -36,15 +48,19 @@ export default function Landing() {
                 Monitor live opinions from Twitter, Reddit, Instagram, and reviews. Detect spikes, explore trends, and export beautiful reports.
               </p>
               <div className="mt-6 flex items-center gap-3">
-                <Link
-                  to="/dashboard"
-                  className="px-5 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 shadow-lg shadow-primary/20"
-                >
-                  Open Dashboard
-                </Link>
-                <a href="#features" className="px-5 py-3 rounded-md border hover:bg-muted/60">
-                  Learn more
-                </a>
+                <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    to="/dashboard"
+                    className="px-5 py-3 rounded-md bg-primary text-primary-foreground hover:opacity-90 shadow-lg shadow-primary/20 transition-transform"
+                  >
+                    Open Dashboard
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}>
+                  <a href="#features" className="px-5 py-3 rounded-md border hover:bg-muted/60 transition-transform">
+                    Learn more
+                  </a>
+                </motion.div>
               </div>
               <div className="mt-6 flex items-center gap-6 text-sm text-muted-foreground">
                 <span>Live updates</span>
@@ -58,11 +74,13 @@ export default function Landing() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <img
-                src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=1200&q=60"
-                alt="dashboard"
-                className="rounded-xl border border-border shadow-2xl"
-              />
+              <motion.div animate={{ y: [0, -6, 0] }} transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }} whileHover={{ scale: 1.02, rotate: 0.2 }}>
+                <img
+                  src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=1200&q=60"
+                  alt="dashboard"
+                  className="rounded-xl border border-border shadow-2xl"
+                />
+              </motion.div>
               <div className="absolute -z-10 inset-0 blur-3xl bg-gradient-to-tr from-primary/30 to-accent/30 rounded-full" />
             </motion.div>
           </motion.div>
@@ -78,7 +96,8 @@ export default function Landing() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="rounded-xl border border-border bg-white dark:bg-card p-5 hover:shadow-xl transition-all"
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="rounded-xl border border-border bg-white dark:bg-card p-5 hover:shadow-xl transition-all ring-0 hover:ring-1 hover:ring-primary/20"
                 >
                   <div className="h-10 w-10 grid place-items-center rounded-md bg-primary/10 text-primary">
                     {f.icon}
