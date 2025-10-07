@@ -44,9 +44,9 @@ export function MentionsFeed() {
                 <Badge sentiment={m.sentimentLabel} />
                 <span className="px-2 py-0.5 rounded bg-muted/60 border border-border">{m.platform}</span>
                 <div className="ml-auto flex items-center gap-3 text-muted-foreground">
-                  <span>❤ {m.engagement.likes}</span>
-                  <span>↗ {m.engagement.shares}</span>
-                  <span>💬 {m.engagement.comments}</span>
+                  <span>Likes: {m.engagement.likes}</span>
+                  <span>Shares: {m.engagement.shares}</span>
+                  <span>Comments: {m.engagement.comments}</span>
                 </div>
               </div>
             </div>

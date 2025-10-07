@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "@/auth/context";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { BackButton } from "@/components/BackButton";
 
 export default function AuthPage() {
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -41,6 +42,9 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen grid md:grid-cols-2 bg-gradient-to-br from-background to-secondary/40">
+      <div className="p-4 md:hidden">
+        <BackButton fallback="/" />
+      </div>
       <div className="hidden md:block relative p-10">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="h-full w-full rounded-3xl overflow-hidden border border-border">
           <img

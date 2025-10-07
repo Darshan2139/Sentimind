@@ -5,6 +5,7 @@ import { api } from "@/api/client";
 import type { PlatformsResponse } from "@shared/api";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
+ChartJS.defaults.font.family = "Plus Jakarta Sans, Inter, system-ui";
 
 export function PlatformsChart() {
   const [data, setData] = useState<PlatformsResponse | null>(null);
@@ -47,6 +48,7 @@ export function PlatformsChart() {
             responsive: true,
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
+            animation: { duration: 700 },
             scales: { x: { grid: { display: false } }, y: { grid: { color: "rgba(148,163,184,0.1)" } } },
           }}
           height={200}

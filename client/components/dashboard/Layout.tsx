@@ -1,8 +1,9 @@
-import { ReactNode } from "react";
+import { ReactNode, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Home, Search, Bell, TrendingUp, Users, Settings } from "lucide-react";
 import { ModeToggle } from "@/components/ModeToggle";
+import { BackButton } from "@/components/BackButton";
 
 const navItems = [
   { to: "/", label: "Overview", icon: <Home className="h-4 w-4" /> },
@@ -20,6 +21,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/40 text-foreground">
       <header className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-background/70 bg-background/60 border-b border-border">
         <div className="max-w-[1400px] mx-auto px-4 h-16 flex items-center gap-4">
+          <BackButton />
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-md bg-primary/10 grid place-items-center text-primary font-extrabold">S</div>
             <span className="text-xl font-bold tracking-tight">Sentimind</span>
@@ -32,6 +34,11 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                 className="w-full h-10 rounded-md bg-muted/50 border border-border pl-10 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
               />
             </div>
+          </div>
+          <div className="hidden lg:flex items-center gap-4 ml-6">
+            {navItems.map((item) => (
+              <Link key={item.to} to={item.to} className={cn("text-sm hover:text-primary", pathname === item.to ? "text-primary" : "text-muted-foreground")}>{item.label}</Link>
+            ))}
           </div>
           <div className="flex items-center gap-3 ml-auto">
             <button className="relative h-9 w-9 grid place-items-center rounded-md hover:bg-muted/60 border border-border">
