@@ -91,6 +91,20 @@ export default function Landing() {
           </div>
         </section>
 
+        <section id="use-cases" className="py-16">
+          <div className="max-w-[1200px] mx-auto px-6">
+            <h2 className="text-2xl font-bold">Use cases</h2>
+            <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {useCases.map((u) => (
+                <div key={u.title} className="rounded-xl border border-border p-5 bg-white dark:bg-card">
+                  <h3 className="font-semibold">{u.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-2">{u.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="how" className="py-16">
           <div className="max-w-[1200px] mx-auto px-6 grid md:grid-cols-3 gap-6">
             {steps.map((s, i) => (
