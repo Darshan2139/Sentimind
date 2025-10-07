@@ -3,6 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "@/api/client";
 import type { MentionDTO } from "@shared/api";
 import { useSearchParams } from "react-router-dom";
+import { SentimentCards } from "@/components/dashboard/SentimentCards";
+import { TrendChart } from "@/components/dashboard/TrendChart";
+import { PlatformsChart } from "@/components/dashboard/PlatformsChart";
 
 export default function SearchPage() {
   const [q, setQ] = useState("");
@@ -51,8 +54,19 @@ export default function SearchPage() {
           </div>
         </div>
 
+        <section className="space-y-4">
+          <div>
+            <h2 className="text-sm text-muted-foreground">Brand Reputation Monitor</h2>
+            <SentimentCards />
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2"><TrendChart /></div>
+            <div><PlatformsChart /></div>
+          </div>
+        </section>
+
         <div className="rounded-xl border border-border bg-card/60 backdrop-blur p-6">
-          <h2 className="font-semibold">Results ({results.length})</h2>
+          <h2 className="font-semibold">Results ({results.length}) {q ? `for "${q}"` : ""}</h2>
           <div className="mt-3 divide-y divide-border">
             {results.map((m) => (
               <div key={m.id} className="py-3 flex items-start gap-3 hover:bg-muted/50 rounded-md px-2">
