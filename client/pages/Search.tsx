@@ -2,9 +2,11 @@ import { DashboardLayout } from "@/components/dashboard/Layout";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/api/client";
 import type { MentionDTO } from "@shared/api";
+import { useSearchParams } from "react-router-dom";
 
 export default function SearchPage() {
   const [q, setQ] = useState("");
+  const [searchParams] = useSearchParams();
   const [platform, setPlatform] = useState<string>("all");
   const [sentiment, setSentiment] = useState<string>("all");
   const [items, setItems] = useState<MentionDTO[]>([]);
@@ -12,6 +14,11 @@ export default function SearchPage() {
   useEffect(() => {
     api.mentions(200).then((r) => setItems(r.items));
   }, []);
+
+  useEffect(() => {
+    const qp = searchParams.get("q");
+    if (qp) setQ(qp);
+  }, [searchParams]);
 
   const results = useMemo(() => {
     return items.filter((m) => {
