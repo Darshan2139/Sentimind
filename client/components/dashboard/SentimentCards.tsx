@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/api/client";
 import type { SummaryResponse } from "@shared/api";
+import { motion } from "framer-motion";
 
 export function SentimentCards() {
   const [data, setData] = useState<SummaryResponse | null>(null);
@@ -37,8 +38,9 @@ export function SentimentCards() {
         const count = data ? (data.counts as any)[c.key] : 0;
         const pct = total ? Math.round((count / total) * 100) : 0;
         return (
-          <div
+          <motion.div
             key={c.key}
+            whileHover={{ y: -2 }}
             className={`rounded-xl border ${c.color} bg-gradient-to-br p-4`}
           >
             <div className="text-sm text-muted-foreground">{c.title}</div>
@@ -46,7 +48,7 @@ export function SentimentCards() {
               <div className="text-3xl font-bold">{count.toLocaleString()}</div>
               <div className="text-sm">{pct}%</div>
             </div>
-          </div>
+          </motion.div>
         );
       })}
     </div>
