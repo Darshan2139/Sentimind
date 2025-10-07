@@ -8,11 +8,21 @@ export function KeywordsCloud() {
 
   useEffect(() => {
     api.keywords(30).then(setData).catch(console.error);
-    const id = setInterval(() => api.keywords(30).then(setData).catch(() => {}), 12000);
+    const id = setInterval(
+      () =>
+        api
+          .keywords(30)
+          .then(setData)
+          .catch(() => {}),
+      12000,
+    );
     return () => clearInterval(id);
   }, []);
 
-  const max = useMemo(() => (data ? Math.max(1, ...data.items.map((i) => i.count)) : 1), [data]);
+  const max = useMemo(
+    () => (data ? Math.max(1, ...data.items.map((i) => i.count)) : 1),
+    [data],
+  );
 
   const nav = useNavigate();
   return (

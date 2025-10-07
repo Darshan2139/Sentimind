@@ -8,7 +8,14 @@ export function SentimentCards() {
 
   useEffect(() => {
     api.summary().then(setData).catch(console.error);
-    const id = setInterval(() => api.summary().then(setData).catch(() => {}), 5000);
+    const id = setInterval(
+      () =>
+        api
+          .summary()
+          .then(setData)
+          .catch(() => {}),
+      5000,
+    );
     return () => clearInterval(id);
   }, []);
 
@@ -16,17 +23,20 @@ export function SentimentCards() {
     {
       key: "positive",
       title: "Positive",
-      color: "from-emerald-500/20 to-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
+      color:
+        "from-emerald-500/20 to-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
     },
     {
       key: "neutral",
       title: "Neutral",
-      color: "from-slate-500/20 to-slate-500/10 border-slate-500/30 text-slate-600 dark:text-slate-300",
+      color:
+        "from-slate-500/20 to-slate-500/10 border-slate-500/30 text-slate-600 dark:text-slate-300",
     },
     {
       key: "negative",
       title: "Negative",
-      color: "from-rose-500/20 to-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400",
+      color:
+        "from-rose-500/20 to-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400",
     },
   ] as const;
 

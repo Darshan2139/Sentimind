@@ -12,7 +12,11 @@ interface AuthState {
 const AuthCtx = createContext<{
   state: AuthState;
   login: (email: string, password: string) => Promise<void>;
-  registerCompany: (companyName: string, email: string, password: string) => Promise<void>;
+  registerCompany: (
+    companyName: string,
+    email: string,
+    password: string,
+  ) => Promise<void>;
   updateUser: (partial: any) => void;
   logout: () => void;
 }>({
@@ -46,7 +50,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("auth.user", JSON.stringify(user));
   };
 
-  const registerCompany = async (companyName: string, email: string, password: string) => {
+  const registerCompany = async (
+    companyName: string,
+    email: string,
+    password: string,
+  ) => {
     const res = await fetch("/api/auth/register-company", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -75,7 +83,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setState({ token: null, role: null, user: null });
   };
 
-  const value = useMemo(() => ({ state, login, registerCompany, updateUser, logout }), [state]);
+  const value = useMemo(
+    () => ({ state, login, registerCompany, updateUser, logout }),
+    [state],
+  );
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }
 

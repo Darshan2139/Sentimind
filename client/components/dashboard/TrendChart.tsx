@@ -13,7 +13,15 @@ import { useEffect, useState } from "react";
 import { api } from "@/api/client";
 import type { TrendsResponse } from "@shared/api";
 
-ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend, Filler);
+ChartJS.register(
+  LineElement,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  Tooltip,
+  Legend,
+  Filler,
+);
 ChartJS.defaults.font.family = "Plus Jakarta Sans, Inter, system-ui";
 
 export function TrendChart() {
@@ -21,11 +29,24 @@ export function TrendChart() {
 
   useEffect(() => {
     api.trends(60).then(setData).catch(console.error);
-    const id = setInterval(() => api.trends(60).then(setData).catch(() => {}), 8000);
+    const id = setInterval(
+      () =>
+        api
+          .trends(60)
+          .then(setData)
+          .catch(() => {}),
+      8000,
+    );
     return () => clearInterval(id);
   }, []);
 
-  const labels = data?.points.map((p) => new Date(p.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })) || [];
+  const labels =
+    data?.points.map((p) =>
+      new Date(p.t).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    ) || [];
   const pos = data?.points.map((p) => p.positive) || [];
   const neu = data?.points.map((p) => p.neutral) || [];
   const neg = data?.points.map((p) => p.negative) || [];
@@ -77,7 +98,10 @@ export function TrendChart() {
             maintainAspectRatio: false,
             interaction: { intersect: false, mode: "index" as const },
             plugins: { legend: { display: true } },
-            animations: { radius: { duration: 400 }, tension: { duration: 600 } },
+            animations: {
+              radius: { duration: 400 },
+              tension: { duration: 600 },
+            },
             scales: {
               x: { grid: { display: false } },
               y: { grid: { color: "rgba(148,163,184,0.1)" } },

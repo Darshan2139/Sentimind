@@ -1,19 +1,54 @@
 import { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Home, Search as SearchIcon, Bell, TrendingUp, Users, Settings, User } from "lucide-react";
+import {
+  Home,
+  Search as SearchIcon,
+  Bell,
+  TrendingUp,
+  Users,
+  Settings,
+  User,
+} from "lucide-react";
 import { ModeToggle } from "@/components/ModeToggle";
 import { BackButton } from "@/components/BackButton";
 import { useAuth } from "@/auth/context";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navItems = [
   { to: "/", label: "Overview", icon: <Home className="h-4 w-4" /> },
-  { to: "/search", label: "Search & Monitor", icon: <SearchIcon className="h-4 w-4" /> },
-  { to: "/alerts", label: "Alerts & Reports", icon: <Bell className="h-4 w-4" /> },
-  { to: "/trends", label: "Historical Trends", icon: <TrendingUp className="h-4 w-4" /> },
-  { to: "/account", label: "Account / Team", icon: <Users className="h-4 w-4" /> },
-  { to: "/settings", label: "Settings", icon: <Settings className="h-4 w-4" /> },
+  {
+    to: "/search",
+    label: "Search & Monitor",
+    icon: <SearchIcon className="h-4 w-4" />,
+  },
+  {
+    to: "/alerts",
+    label: "Alerts & Reports",
+    icon: <Bell className="h-4 w-4" />,
+  },
+  {
+    to: "/trends",
+    label: "Historical Trends",
+    icon: <TrendingUp className="h-4 w-4" />,
+  },
+  {
+    to: "/account",
+    label: "Account / Team",
+    icon: <Users className="h-4 w-4" />,
+  },
+  {
+    to: "/settings",
+    label: "Settings",
+    icon: <Settings className="h-4 w-4" />,
+  },
 ];
 
 export function DashboardLayout({ children }: { children: ReactNode }) {
@@ -27,7 +62,9 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         <div className="max-w-[1400px] mx-auto px-4 h-16 flex items-center gap-4">
           <BackButton />
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-md bg-primary/10 grid place-items-center text-primary font-extrabold">S</div>
+            <div className="h-8 w-8 rounded-md bg-primary/10 grid place-items-center text-primary font-extrabold">
+              S
+            </div>
             <span className="text-xl font-bold tracking-tight">Sentimind</span>
           </div>
           <div className="flex-1 max-w-xl">
@@ -42,7 +79,9 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3 ml-auto">
             <button className="relative h-9 w-9 grid place-items-center rounded-md hover:bg-muted/60 border border-border">
               <Bell className="h-4 w-4" />
-              <span className="absolute -top-1 -right-1 h-4 w-4 text-[10px] grid place-items-center rounded-full bg-primary text-primary-foreground">3</span>
+              <span className="absolute -top-1 -right-1 h-4 w-4 text-[10px] grid place-items-center rounded-full bg-primary text-primary-foreground">
+                3
+              </span>
             </button>
             <ModeToggle />
             {state.token ? (
@@ -54,14 +93,30 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                  <DropdownMenuItem onClick={() => nav("/account")}>Team & Members</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => nav("/settings")}>Settings</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => nav("/account")}>
+                    Team & Members
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => nav("/settings")}>
+                    Settings
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => { logout(); nav("/auth"); }}>Logout</DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => {
+                      logout();
+                      nav("/auth");
+                    }}
+                  >
+                    Logout
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Link to="/auth" className="px-3 py-1.5 rounded-md border hover:bg-muted/60">Sign in</Link>
+              <Link
+                to="/auth"
+                className="px-3 py-1.5 rounded-md border hover:bg-muted/60"
+              >
+                Sign in
+              </Link>
             )}
           </div>
         </div>
@@ -75,7 +130,7 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
                 to={item.to}
                 className={cn(
                   "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium hover:bg-muted/70",
-                  pathname === item.to ? "bg-muted/80" : ""
+                  pathname === item.to ? "bg-muted/80" : "",
                 )}
               >
                 {item.icon}
@@ -83,11 +138,15 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <div className="mt-3 p-3 rounded-lg bg-gradient-to-br from-primary/10 to-accent/10 border border-border">
-              <p className="text-xs text-muted-foreground">Real-time Social Sentiment Tracker for Brand Reputation</p>
+              <p className="text-xs text-muted-foreground">
+                Real-time Social Sentiment Tracker for Brand Reputation
+              </p>
             </div>
           </nav>
         </aside>
-        <main className="col-span-12 md:col-span-9 xl:col-span-10 space-y-6">{children}</main>
+        <main className="col-span-12 md:col-span-9 xl:col-span-10 space-y-6">
+          {children}
+        </main>
       </div>
     </div>
   );

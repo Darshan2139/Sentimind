@@ -1,5 +1,12 @@
 import { Bar } from "react-chartjs-2";
-import { Chart as ChartJS, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from "chart.js";
+import {
+  Chart as ChartJS,
+  BarElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+} from "chart.js";
 import { useEffect, useState } from "react";
 import { api } from "@/api/client";
 import type { PlatformsResponse } from "@shared/api";
@@ -12,7 +19,14 @@ export function PlatformsChart() {
 
   useEffect(() => {
     api.platforms().then(setData).catch(console.error);
-    const id = setInterval(() => api.platforms().then(setData).catch(() => {}), 10000);
+    const id = setInterval(
+      () =>
+        api
+          .platforms()
+          .then(setData)
+          .catch(() => {}),
+      10000,
+    );
     return () => clearInterval(id);
   }, []);
 
@@ -49,7 +63,10 @@ export function PlatformsChart() {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             animation: { duration: 700 },
-            scales: { x: { grid: { display: false } }, y: { grid: { color: "rgba(148,163,184,0.1)" } } },
+            scales: {
+              x: { grid: { display: false } },
+              y: { grid: { color: "rgba(148,163,184,0.1)" } },
+            },
           }}
           height={200}
         />
