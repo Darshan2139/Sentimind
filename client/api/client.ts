@@ -1,4 +1,5 @@
 import type { KeywordsResponse, MentionsResponse, PlatformsResponse, SummaryResponse, TrendsResponse } from "@shared/api";
+import type { ProfileGetResponse, ProfilePutRequest } from "@shared/auth";
 
 async function getJSON<T>(url: string, opts: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem("auth.token");
@@ -29,4 +30,8 @@ export const api = {
     remove: (id: string) => getJSON(`/api/team/${id}`, { method: "DELETE" }),
     update: (id: string, payload: any) => getJSON(`/api/team/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }),
   },
+  profile: {
+    get: () => getJSON<ProfileGetResponse>("/api/profile"),
+    update: (payload: ProfilePutRequest) => getJSON<ProfileGetResponse>("/api/profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }),
+  }
 };
