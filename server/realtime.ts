@@ -81,6 +81,20 @@ export function getKeywordCloud(limit = 30): KeywordItem[] {
     .map(([keyword, count]) => ({ keyword, count }));
 }
 
+export function getLanguageBreakdown(): LanguageItem[] {
+  const langs = ["English", "Spanish", "Hindi", "Chinese", "French", "German", "Arabic"] as const;
+  const map = new Map<string, number>();
+  for (const l of langs) map.set(l, 0);
+  for (const m of mentions) {
+    let h = 0;
+    for (let i = 0; i < m.id.length; i++) h = (h * 31 + m.id.charCodeAt(i)) >>> 0;
+    const idx = h % langs.length;
+    const lang = langs[idx];
+    map.set(lang, (map.get(lang) || 0) + 1);
+  }
+  return langs.map((l) => ({ language: l, count: map.get(l) || 0 }));
+}
+
 export function getTrends(windowMinutes = 60): TrendPoint[] {
   const now = Date.now();
   const start = now - windowMinutes * 60_000;
