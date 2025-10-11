@@ -34,3 +34,4 @@ export interface MentionsResponse { items: MentionDTO[] }
 export interface TrendsResponse { points: { t: number; positive: number; neutral: number; negative: number }[] }
 export interface PlatformsResponse { items: { platform: string; count: number }[] }
 export interface KeywordsResponse { items: { keyword: string; count: number }[] }
+export interface LanguagesResponse { items: { language: string; count: number }[] }

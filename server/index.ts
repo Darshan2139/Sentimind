@@ -54,6 +54,11 @@ export function createServer() {
     res.json({ items: getPlatformBreakdown() });
   });
 
+  app.get("/api/languages", (_req, res) => {
+    const { getLanguageBreakdown } = require("./realtime");
+    res.json({ items: getLanguageBreakdown() });
+  });
+
   app.get("/api/keywords", (req, res) => {
     const limit = Math.max(5, Math.min(200, Number(req.query.limit) || 30));
     res.json({ items: getKeywordCloud(limit) });

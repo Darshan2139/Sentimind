@@ -1,4 +1,4 @@
-import type { KeywordsResponse, MentionsResponse, PlatformsResponse, SummaryResponse, TrendsResponse } from "@shared/api";
+import type { KeywordsResponse, MentionsResponse, PlatformsResponse, SummaryResponse, TrendsResponse, LanguagesResponse } from "@shared/api";
 import type { ProfileGetResponse, ProfilePutRequest } from "@shared/auth";
 
 async function getJSON<T>(url: string, opts: RequestInit = {}): Promise<T> {
@@ -16,6 +16,7 @@ export const api = {
   trends: (window = 60) => getJSON<TrendsResponse>(`/api/trends?window=${window}`),
   platforms: () => getJSON<PlatformsResponse>("/api/platforms"),
   keywords: (limit = 30) => getJSON<KeywordsResponse>(`/api/keywords?limit=${limit}`),
+  languages: () => getJSON<LanguagesResponse>("/api/languages"),
   exportCSV: () => {
     const a = document.createElement("a");
     a.href = "/api/export/csv";

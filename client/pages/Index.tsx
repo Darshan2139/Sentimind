@@ -4,6 +4,7 @@ import { TrendChart } from "@/components/dashboard/TrendChart";
 import { PlatformsChart } from "@/components/dashboard/PlatformsChart";
 import { KeywordsCloud } from "@/components/dashboard/KeywordsCloud";
 import { MentionsFeed } from "@/components/dashboard/MentionsFeed";
+import { LanguagesChart } from "@/components/dashboard/LanguagesChart";
 
 export default function Index() {
   return (
@@ -37,6 +38,10 @@ export default function Index() {
         <div className="lg:col-span-2">
           <MentionsFeed />
         </div>
+      </section>
+
+      <section className="grid grid-cols-1 gap-6">
+        <LanguagesChart />
       </section>
     </DashboardLayout>
   );

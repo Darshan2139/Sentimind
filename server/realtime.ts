@@ -33,6 +33,7 @@ export interface TrendPoint { t: number; positive: number; neutral: number; nega
 export interface PlatformBreakdown { platform: Platform; count: number }
 
 export interface KeywordItem { keyword: string; count: number }
+export interface LanguageItem { language: string; count: number }
 
 let io: IOServer | null = null;
 let mockStarted = false;
