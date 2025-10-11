@@ -2,8 +2,8 @@ import mongoose, { Schema, Types } from "mongoose";
 
 export async function connectDB() {
   if (mongoose.connection.readyState === 1) return mongoose.connection;
-  const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error("MONGODB_URI is not configured");
+  const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+  if (!uri) throw new Error("MongoDB URI is not configured. Set MONGODB_URI or MONGO_URI");
   // In serverless environments, reuse cached connection
   if ((global as any)._mongooseReady) return mongoose.connection;
   await mongoose.connect(uri, {
