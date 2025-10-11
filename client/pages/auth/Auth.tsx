@@ -36,15 +36,30 @@ export default function AuthPage() {
     e.preventDefault();
     if (
       mode === "register" &&
-      (!accept || !fullName || !website || !industry || !companyName || !email || !password || !twitter || !reddit)
+      (!accept ||
+        !fullName ||
+        !website ||
+        !industry ||
+        !companyName ||
+        !email ||
+        !password ||
+        !twitter ||
+        !reddit)
     ) {
-      toast({ title: "Missing required fields", description: "Fill all required fields and accept terms." });
+      toast({
+        title: "Missing required fields",
+        description: "Fill all required fields and accept terms.",
+      });
       return;
     }
     if (mode === "register") {
       const kw = keywordsList;
       if (kw.length < 5 || kw.length > 15) {
-        toast({ title: "Invalid keywords count", description: "Add between 5 and 15 keywords.", variant: "destructive" as any });
+        toast({
+          title: "Invalid keywords count",
+          description: "Add between 5 and 15 keywords.",
+          variant: "destructive" as any,
+        });
         return;
       }
     }
@@ -64,14 +79,24 @@ export default function AuthPage() {
           regions: regionsList,
           languages: languagesList,
           socialLinks: { website, twitter, youtube, reddit },
-          alertPrefs: { notifyNegativeSpikes: notifyNegative, reportsFrequency: reportsFrequency || undefined },
+          alertPrefs: {
+            notifyNegativeSpikes: notifyNegative,
+            reportsFrequency: reportsFrequency || undefined,
+          },
         } as any;
         await registerCompany(companyName, email, password, prof);
-        toast({ title: "Account created", description: "Welcome to Sentimind" });
+        toast({
+          title: "Account created",
+          description: "Welcome to Sentimind",
+        });
       }
       nav("/dashboard");
     } catch (e: any) {
-      toast({ title: "Authentication failed", description: "Check details and try again.", variant: "destructive" as any });
+      toast({
+        title: "Authentication failed",
+        description: "Check details and try again.",
+        variant: "destructive" as any,
+      });
     } finally {
       setLoading(false);
     }
@@ -83,8 +108,12 @@ export default function AuthPage() {
         <div className="mx-auto max-w-3xl h-full px-4 flex items-center gap-3">
           <BackButton fallback="/" />
           <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-md bg-primary/10 grid place-items-center text-primary font-extrabold">S</div>
-            <span className="text-lg font-semibold tracking-tight">Sentimind</span>
+            <div className="h-8 w-8 rounded-md bg-primary/10 grid place-items-center text-primary font-extrabold">
+              S
+            </div>
+            <span className="text-lg font-semibold tracking-tight">
+              Sentimind
+            </span>
           </div>
         </div>
       </header>
@@ -99,7 +128,9 @@ export default function AuthPage() {
             <h1 className="text-2xl font-bold">
               {mode === "login" ? "Sign in" : "Register Company"}
             </h1>
-            <div className="text-xs text-muted-foreground">Secure access to your brand dashboard</div>
+            <div className="text-xs text-muted-foreground">
+              Secure access to your brand dashboard
+            </div>
           </div>
           {mode === "register" && (
             <>
@@ -150,13 +181,28 @@ export default function AuthPage() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Keywords (5-15). Type and press Enter to add</label>
+                  <label className="text-sm">
+                    Keywords (5-15). Type and press Enter to add
+                  </label>
                   <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
                     <div className="flex flex-wrap gap-1">
                       {keywordsList.map((k) => (
-                        <span key={k} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                        <span
+                          key={k}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs"
+                        >
                           {k}
-                          <button type="button" onClick={() => setKeywordsList((arr) => arr.filter((x) => x !== k))} className="text-primary/80 hover:text-primary">×</button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setKeywordsList((arr) =>
+                                arr.filter((x) => x !== k),
+                              )
+                            }
+                            className="text-primary/80 hover:text-primary"
+                          >
+                            ×
+                          </button>
                         </span>
                       ))}
                       <input
@@ -168,11 +214,18 @@ export default function AuthPage() {
                             e.preventDefault();
                             const v = keywordInput.trim();
                             if (!v) return;
-                            if (!keywordsList.includes(v) && keywordsList.length < 15) {
+                            if (
+                              !keywordsList.includes(v) &&
+                              keywordsList.length < 15
+                            ) {
                               setKeywordsList((arr) => [...arr, v]);
                             }
                             setKeywordInput("");
-                          } else if (e.key === "Backspace" && !keywordInput && keywordsList.length) {
+                          } else if (
+                            e.key === "Backspace" &&
+                            !keywordInput &&
+                            keywordsList.length
+                          ) {
                             setKeywordsList((arr) => arr.slice(0, -1));
                           }
                         }}
@@ -180,16 +233,33 @@ export default function AuthPage() {
                       />
                     </div>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1">{keywordsList.length} added</div>
+                  <div className="text-xs text-muted-foreground mt-1">
+                    {keywordsList.length} added
+                  </div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Product Names. Type and press Enter to add</label>
+                  <label className="text-sm">
+                    Product Names. Type and press Enter to add
+                  </label>
                   <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
                     <div className="flex flex-wrap gap-1">
                       {productsList.map((p) => (
-                        <span key={p} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                        <span
+                          key={p}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs"
+                        >
                           {p}
-                          <button type="button" onClick={() => setProductsList((arr) => arr.filter((x) => x !== p))} className="text-primary/80 hover:text-primary">×</button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setProductsList((arr) =>
+                                arr.filter((x) => x !== p),
+                              )
+                            }
+                            className="text-primary/80 hover:text-primary"
+                          >
+                            ×
+                          </button>
                         </span>
                       ))}
                       <input
@@ -201,9 +271,14 @@ export default function AuthPage() {
                             e.preventDefault();
                             const v = productInput.trim();
                             if (!v) return;
-                            if (!productsList.includes(v)) setProductsList((arr) => [...arr, v]);
+                            if (!productsList.includes(v))
+                              setProductsList((arr) => [...arr, v]);
                             setProductInput("");
-                          } else if (e.key === "Backspace" && !productInput && productsList.length) {
+                          } else if (
+                            e.key === "Backspace" &&
+                            !productInput &&
+                            productsList.length
+                          ) {
                             setProductsList((arr) => arr.slice(0, -1));
                           }
                         }}
@@ -211,16 +286,33 @@ export default function AuthPage() {
                       />
                     </div>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1">{productsList.length} added</div>
+                  <div className="text-xs text-muted-foreground mt-1">
+                    {productsList.length} added
+                  </div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Regions. Type and press Enter to add</label>
+                  <label className="text-sm">
+                    Regions. Type and press Enter to add
+                  </label>
                   <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
                     <div className="flex flex-wrap gap-1">
                       {regionsList.map((r) => (
-                        <span key={r} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                        <span
+                          key={r}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs"
+                        >
                           {r}
-                          <button type="button" onClick={() => setRegionsList((arr) => arr.filter((x) => x !== r))} className="text-primary/80 hover:text-primary">×</button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setRegionsList((arr) =>
+                                arr.filter((x) => x !== r),
+                              )
+                            }
+                            className="text-primary/80 hover:text-primary"
+                          >
+                            ×
+                          </button>
                         </span>
                       ))}
                       <input
@@ -232,9 +324,14 @@ export default function AuthPage() {
                             e.preventDefault();
                             const v = regionInput.trim();
                             if (!v) return;
-                            if (!regionsList.includes(v)) setRegionsList((arr) => [...arr, v]);
+                            if (!regionsList.includes(v))
+                              setRegionsList((arr) => [...arr, v]);
                             setRegionInput("");
-                          } else if (e.key === "Backspace" && !regionInput && regionsList.length) {
+                          } else if (
+                            e.key === "Backspace" &&
+                            !regionInput &&
+                            regionsList.length
+                          ) {
                             setRegionsList((arr) => arr.slice(0, -1));
                           }
                         }}
@@ -242,16 +339,33 @@ export default function AuthPage() {
                       />
                     </div>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1">{regionsList.length} added</div>
+                  <div className="text-xs text-muted-foreground mt-1">
+                    {regionsList.length} added
+                  </div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Primary languages. Type and press Enter to add</label>
+                  <label className="text-sm">
+                    Primary languages. Type and press Enter to add
+                  </label>
                   <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
                     <div className="flex flex-wrap gap-1">
                       {languagesList.map((l) => (
-                        <span key={l} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                        <span
+                          key={l}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs"
+                        >
                           {l}
-                          <button type="button" onClick={() => setLanguagesList((arr) => arr.filter((x) => x !== l))} className="text-primary/80 hover:text-primary">×</button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLanguagesList((arr) =>
+                                arr.filter((x) => x !== l),
+                              )
+                            }
+                            className="text-primary/80 hover:text-primary"
+                          >
+                            ×
+                          </button>
                         </span>
                       ))}
                       <input
@@ -263,9 +377,14 @@ export default function AuthPage() {
                             e.preventDefault();
                             const v = languageInput.trim();
                             if (!v) return;
-                            if (!languagesList.includes(v)) setLanguagesList((arr) => [...arr, v]);
+                            if (!languagesList.includes(v))
+                              setLanguagesList((arr) => [...arr, v]);
                             setLanguageInput("");
-                          } else if (e.key === "Backspace" && !languageInput && languagesList.length) {
+                          } else if (
+                            e.key === "Backspace" &&
+                            !languageInput &&
+                            languagesList.length
+                          ) {
                             setLanguagesList((arr) => arr.slice(0, -1));
                           }
                         }}
@@ -273,7 +392,9 @@ export default function AuthPage() {
                       />
                     </div>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-1">{languagesList.length} added</div>
+                  <div className="text-xs text-muted-foreground mt-1">
+                    {languagesList.length} added
+                  </div>
                 </div>
                 <div>
                   <label className="text-sm">Twitter handle (required)</label>
@@ -303,7 +424,12 @@ export default function AuthPage() {
                 </div>
                 <div className="sm:col-span-2 grid sm:grid-cols-2 gap-4 items-center">
                   <label className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                    <input type="checkbox" checked={notifyNegative} onChange={(e) => setNotifyNegative(e.target.checked)} /> Notify for spikes in negative sentiment
+                    <input
+                      type="checkbox"
+                      checked={notifyNegative}
+                      onChange={(e) => setNotifyNegative(e.target.checked)}
+                    />{" "}
+                    Notify for spikes in negative sentiment
                   </label>
                   <div>
                     <label className="text-sm">Report Frequency</label>

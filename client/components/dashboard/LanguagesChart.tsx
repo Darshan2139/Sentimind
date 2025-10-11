@@ -18,8 +18,18 @@ export function LanguagesChart() {
   const [data, setData] = useState<LanguagesResponse | null>(null);
 
   useEffect(() => {
-    api.languages().then(setData).catch(() => {});
-    const id = setInterval(() => api.languages().then(setData).catch(() => {}), 10000);
+    api
+      .languages()
+      .then(setData)
+      .catch(() => {});
+    const id = setInterval(
+      () =>
+        api
+          .languages()
+          .then(setData)
+          .catch(() => {}),
+      10000,
+    );
     return () => clearInterval(id);
   }, []);
 
