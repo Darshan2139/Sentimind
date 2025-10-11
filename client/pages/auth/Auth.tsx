@@ -72,20 +72,29 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen grid bg-gradient-to-br from-background to-secondary/40">
-      <div className="p-4 md:hidden">
-        <BackButton fallback="/" />
-      </div>
-      <div className="px-6 md:px-10 py-10 grid place-items-center">
+    <div className="min-h-screen bg-gradient-to-br from-background to-secondary/40">
+      <header className="sticky top-0 z-10 h-14 border-b border-border bg-background/60 backdrop-blur">
+        <div className="mx-auto max-w-3xl h-full px-4 flex items-center gap-3">
+          <BackButton fallback="/" />
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-md bg-primary/10 grid place-items-center text-primary font-extrabold">S</div>
+            <span className="text-lg font-semibold tracking-tight">Sentimind</span>
+          </div>
+        </div>
+      </header>
+      <div className="px-4 py-8 grid place-items-center">
         <motion.form
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           onSubmit={onSubmit}
-          className="w-full max-w-md rounded-2xl border border-border bg-card/70 backdrop-blur p-6 shadow-xl"
+          className="w-full max-w-3xl rounded-2xl border border-border bg-card/70 backdrop-blur p-6 shadow-xl"
         >
-          <h1 className="text-2xl font-bold">
-            {mode === "login" ? "Sign in" : "Register Company"}
-          </h1>
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold">
+              {mode === "login" ? "Sign in" : "Register Company"}
+            </h1>
+            <div className="text-xs text-muted-foreground">Secure access to your brand dashboard</div>
+          </div>
           {mode === "register" && (
             <>
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
