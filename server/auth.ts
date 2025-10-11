@@ -47,25 +47,45 @@ function requireCompany(req: Request, res: Response, next: NextFunction) {
 
 // Auth endpoints
 authRouter.post("/auth/register-company", requireDB, async (req, res) => {
-  const { companyName, email, password } = req.body || {};
+  const { companyName, email, password, profile } = req.body || {};
   if (!companyName || !email || !password)
     return res.status(400).json({ error: "Missing fields" });
   const exists = await CompanyModel.findOne({ email: String(email).toLowerCase() });
   if (exists) return res.status(409).json({ error: "Company already exists" });
   const passwordHash = await bcrypt.hash(String(password), 10);
+
+  const prof = {
+    brandName: profile?.brandName ?? companyName,
+    industry: profile?.industry ?? undefined,
+    hqLocation: profile?.hqLocation ?? undefined,
+    keywords: Array.isArray(profile?.keywords) ? profile.keywords.map((s: string) => String(s).trim()).filter(Boolean) : [],
+    products: Array.isArray(profile?.products) ? profile.products.map((s: string) => String(s).trim()).filter(Boolean) : [],
+    regions: Array.isArray(profile?.regions) ? profile.regions.map((s: string) => String(s).trim()).filter(Boolean) : [],
+    languages: Array.isArray(profile?.languages) ? profile.languages.map((s: string) => String(s).trim()).filter(Boolean) : [],
+    socialLinks: {
+      website: profile?.socialLinks?.website ? String(profile.socialLinks.website) : undefined,
+      twitter: profile?.socialLinks?.twitter ? String(profile.socialLinks.twitter) : "",
+      youtube: profile?.socialLinks?.youtube ? String(profile.socialLinks.youtube) : undefined,
+      reddit: profile?.socialLinks?.reddit ? String(profile.socialLinks.reddit) : "",
+    },
+    alertPrefs: {
+      notifyNegativeSpikes: !!profile?.alertPrefs?.notifyNegativeSpikes,
+      reportsFrequency: profile?.alertPrefs?.reportsFrequency ?? null,
+    },
+  } as any;
+
+  if (!prof.socialLinks.twitter || !prof.socialLinks.reddit) {
+    return res.status(400).json({ error: "twitter and reddit are required" });
+  }
+  if (prof.keywords.length && (prof.keywords.length < 5 || prof.keywords.length > 15)) {
+    return res.status(400).json({ error: "keywords must be between 5 and 15" });
+  }
+
   const company = await CompanyModel.create({
     name: companyName,
     email: String(email).toLowerCase(),
     passwordHash,
-    profile: {
-      brandName: companyName,
-      keywords: [],
-      products: [],
-      regions: [],
-      languages: [],
-      socialLinks: { twitter: "", reddit: "" },
-      alertPrefs: {},
-    },
+    profile: prof,
   });
   const token = signToken({ sub: company._id.toString(), role: "company", email: company.email });
   res.json({ token, company: { id: company._id.toString(), name: company.name, email: company.email, profile: company.profile }, role: "company" });
