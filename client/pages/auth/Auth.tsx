@@ -3,6 +3,7 @@ import { useAuth } from "@/auth/context";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BackButton } from "@/components/BackButton";
+import { toast } from "@/hooks/use-toast";
 
 export default function AuthPage() {
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -37,13 +38,13 @@ export default function AuthPage() {
       mode === "register" &&
       (!accept || !fullName || !website || !industry || !companyName || !email || !password || !twitter || !reddit)
     ) {
-      alert("Please fill all required fields and accept terms.");
+      toast({ title: "Missing required fields", description: "Fill all required fields and accept terms." });
       return;
     }
     if (mode === "register") {
       const kw = keywordsList;
       if (kw.length < 5 || kw.length > 15) {
-        alert("Keywords must be between 5 and 15");
+        toast({ title: "Invalid keywords count", description: "Add between 5 and 15 keywords.", variant: "destructive" as any });
         return;
       }
     }
@@ -51,6 +52,7 @@ export default function AuthPage() {
     try {
       if (mode === "login") {
         await login(email, password);
+        toast({ title: "Signed in", description: "Welcome back" });
       } else {
         const kw = keywordsList;
         const prof = {
@@ -65,10 +67,11 @@ export default function AuthPage() {
           alertPrefs: { notifyNegativeSpikes: notifyNegative, reportsFrequency: reportsFrequency || undefined },
         } as any;
         await registerCompany(companyName, email, password, prof);
+        toast({ title: "Account created", description: "Welcome to Sentimind" });
       }
       nav("/dashboard");
-    } catch (e) {
-      alert("Authentication failed");
+    } catch (e: any) {
+      toast({ title: "Authentication failed", description: "Check details and try again.", variant: "destructive" as any });
     } finally {
       setLoading(false);
     }
