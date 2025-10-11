@@ -3,6 +3,7 @@ import { ModeToggle } from "@/components/ModeToggle";
 import { useAuth } from "@/auth/context";
 import { useEffect, useState } from "react";
 import { api } from "@/api/client";
+import { toast } from "@/hooks/use-toast";
 
 export default function SettingsPage() {
   const { state, logout, updateUser } = useAuth();
@@ -56,9 +57,9 @@ export default function SettingsPage() {
       const res = await api.profile.update({ name, email, password: password || undefined });
       updateUser({ name: res.account.name, email: res.account.email });
       setPassword("");
-      alert("Account saved");
+      toast({ title: "Account saved" });
     } catch (e: any) {
-      alert("Failed to save account");
+      toast({ title: "Failed to save account", variant: "destructive" as any });
     }
   };
 
@@ -116,9 +117,9 @@ export default function SettingsPage() {
     try {
       const res = await api.profile.update(payload as any);
       updateUser({ profile: res.profile });
-      alert("Profile saved");
+      toast({ title: "Profile saved" });
     } catch (e: any) {
-      alert("Failed to save profile. Ensure keywords count is 5-15 and Twitter/Reddit are provided.");
+      toast({ title: "Failed to save profile", description: "Ensure 5–15 keywords and Twitter/Reddit are provided.", variant: "destructive" as any });
     }
   };
 
