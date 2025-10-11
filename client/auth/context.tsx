@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import type { AuthLoginResponse, RegisterCompanyResponse } from "@shared/auth";
+import type { AuthLoginResponse, RegisterCompanyResponse, BrandProfile } from "@shared/auth";
 
 import type { Role } from "@shared/auth";
 
@@ -16,6 +16,7 @@ const AuthCtx = createContext<{
     companyName: string,
     email: string,
     password: string,
+    profile?: BrandProfile,
   ) => Promise<void>;
   updateUser: (partial: any) => void;
   logout: () => void;
@@ -65,11 +66,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     companyName: string,
     email: string,
     password: string,
+    profile?: BrandProfile,
   ) => {
     const res = await fetch("/api/auth/register-company", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ companyName, email, password }),
+      body: JSON.stringify({ companyName, email, password, profile }),
     });
     if (!res.ok) throw new Error("Register failed");
     const data = (await res.json()) as RegisterCompanyResponse;
