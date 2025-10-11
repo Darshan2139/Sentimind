@@ -44,10 +44,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!res.ok) throw new Error("Login failed");
     const data = (await res.json()) as AuthLoginResponse;
     const user = data.company ?? data.member ?? null;
-    setState({ token: data.token, role: data.role, user });
     localStorage.setItem("auth.token", data.token);
     localStorage.setItem("auth.role", data.role);
     localStorage.setItem("auth.user", JSON.stringify(user));
+    // Fetch full profile immediately after login
+    try {
+      const profRes = await fetch("/api/profile", { headers: { Authorization: `Bearer ${data.token}` } });
+      if (profRes.ok) {
+        const prof = await profRes.json();
+        const merged = { ...(user || {}), profile: prof.profile, companyProfile: prof.companyProfile };
+        setState({ token: data.token, role: data.role, user: merged });
+        localStorage.setItem("auth.user", JSON.stringify(merged));
+        return;
+      }
+    } catch {}
+    setState({ token: data.token, role: data.role, user });
   };
 
   const registerCompany = async (
@@ -62,10 +73,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     if (!res.ok) throw new Error("Register failed");
     const data = (await res.json()) as RegisterCompanyResponse;
-    setState({ token: data.token, role: data.role, user: data.company });
     localStorage.setItem("auth.token", data.token);
     localStorage.setItem("auth.role", data.role);
     localStorage.setItem("auth.user", JSON.stringify(data.company));
+    // Fetch full profile after registration
+    try {
+      const profRes = await fetch("/api/profile", { headers: { Authorization: `Bearer ${data.token}` } });
+      if (profRes.ok) {
+        const prof = await profRes.json();
+        const merged = { ...(data.company || {}), profile: prof.profile };
+        setState({ token: data.token, role: data.role, user: merged });
+        localStorage.setItem("auth.user", JSON.stringify(merged));
+        return;
+      }
+    } catch {}
+    setState({ token: data.token, role: data.role, user: data.company });
   };
 
   const updateUser = (partial: any) => {
