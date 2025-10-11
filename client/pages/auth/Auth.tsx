@@ -13,7 +13,8 @@ export default function AuthPage() {
   const [website, setWebsite] = useState("");
   const [industry, setIndustry] = useState("");
   const [hqLocation, setHqLocation] = useState("");
-  const [keywords, setKeywords] = useState("");
+  const [keywordsList, setKeywordsList] = useState<string[]>([]);
+  const [keywordInput, setKeywordInput] = useState("");
   const [products, setProducts] = useState("");
   const [languages, setLanguages] = useState("");
   const [regions, setRegions] = useState("");
@@ -37,7 +38,7 @@ export default function AuthPage() {
       return;
     }
     if (mode === "register") {
-      const kw = keywords.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean);
+      const kw = keywordsList;
       if (kw.length < 5 || kw.length > 15) {
         alert("Keywords must be between 5 and 15");
         return;
@@ -48,7 +49,7 @@ export default function AuthPage() {
       if (mode === "login") {
         await login(email, password);
       } else {
-        const kw = keywords.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean);
+        const kw = keywordsList;
         const prof = {
           brandName: companyName,
           industry,
@@ -71,23 +72,9 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen grid md:grid-cols-2 bg-gradient-to-br from-background to-secondary/40">
+    <div className="min-h-screen grid bg-gradient-to-br from-background to-secondary/40">
       <div className="p-4 md:hidden">
         <BackButton fallback="/" />
-      </div>
-      <div className="hidden md:block relative p-10">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="h-full w-full rounded-3xl overflow-hidden border border-border"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1400&q=60"
-            alt="analytics"
-            className="h-full w-full object-cover"
-          />
-        </motion.div>
       </div>
       <div className="px-6 md:px-10 py-10 grid place-items-center">
         <motion.form
@@ -148,13 +135,37 @@ export default function AuthPage() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Keywords (5-15, comma-separated)</label>
-                  <input
-                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
-                    value={keywords}
-                    onChange={(e) => setKeywords(e.target.value)}
-                    required
-                  />
+                  <label className="text-sm">Keywords (5-15). Type and press Enter to add</label>
+                  <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
+                    <div className="flex flex-wrap gap-1">
+                      {keywordsList.map((k) => (
+                        <span key={k} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                          {k}
+                          <button type="button" onClick={() => setKeywordsList((arr) => arr.filter((x) => x !== k))} className="text-primary/80 hover:text-primary">×</button>
+                        </span>
+                      ))}
+                      <input
+                        className="flex-1 min-w-[140px] h-8 bg-transparent outline-none px-2"
+                        value={keywordInput}
+                        onChange={(e) => setKeywordInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === ",") {
+                            e.preventDefault();
+                            const v = keywordInput.trim();
+                            if (!v) return;
+                            if (!keywordsList.includes(v) && keywordsList.length < 15) {
+                              setKeywordsList((arr) => [...arr, v]);
+                            }
+                            setKeywordInput("");
+                          } else if (e.key === "Backspace" && !keywordInput && keywordsList.length) {
+                            setKeywordsList((arr) => arr.slice(0, -1));
+                          }
+                        }}
+                        placeholder="Add keyword and press Enter"
+                      />
+                    </div>
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">{keywordsList.length} added</div>
                 </div>
                 <div className="sm:col-span-2">
                   <label className="text-sm">Product Names (comma-separated)</label>
