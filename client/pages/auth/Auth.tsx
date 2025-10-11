@@ -15,9 +15,12 @@ export default function AuthPage() {
   const [hqLocation, setHqLocation] = useState("");
   const [keywordsList, setKeywordsList] = useState<string[]>([]);
   const [keywordInput, setKeywordInput] = useState("");
-  const [products, setProducts] = useState("");
-  const [languages, setLanguages] = useState("");
-  const [regions, setRegions] = useState("");
+  const [productsList, setProductsList] = useState<string[]>([]);
+  const [productInput, setProductInput] = useState("");
+  const [languagesList, setLanguagesList] = useState<string[]>([]);
+  const [languageInput, setLanguageInput] = useState("");
+  const [regionsList, setRegionsList] = useState<string[]>([]);
+  const [regionInput, setRegionInput] = useState("");
   const [twitter, setTwitter] = useState("");
   const [youtube, setYoutube] = useState("");
   const [reddit, setReddit] = useState("");
@@ -55,9 +58,9 @@ export default function AuthPage() {
           industry,
           hqLocation,
           keywords: kw,
-          products: products.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean),
-          regions: regions.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean),
-          languages: languages.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean),
+          products: productsList,
+          regions: regionsList,
+          languages: languagesList,
           socialLinks: { website, twitter, youtube, reddit },
           alertPrefs: { notifyNegativeSpikes: notifyNegative, reportsFrequency: reportsFrequency || undefined },
         } as any;
@@ -177,28 +180,97 @@ export default function AuthPage() {
                   <div className="text-xs text-muted-foreground mt-1">{keywordsList.length} added</div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Product Names (comma-separated)</label>
-                  <input
-                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
-                    value={products}
-                    onChange={(e) => setProducts(e.target.value)}
-                  />
+                  <label className="text-sm">Product Names. Type and press Enter to add</label>
+                  <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
+                    <div className="flex flex-wrap gap-1">
+                      {productsList.map((p) => (
+                        <span key={p} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                          {p}
+                          <button type="button" onClick={() => setProductsList((arr) => arr.filter((x) => x !== p))} className="text-primary/80 hover:text-primary">×</button>
+                        </span>
+                      ))}
+                      <input
+                        className="flex-1 min-w-[140px] h-8 bg-transparent outline-none px-2"
+                        value={productInput}
+                        onChange={(e) => setProductInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === ",") {
+                            e.preventDefault();
+                            const v = productInput.trim();
+                            if (!v) return;
+                            if (!productsList.includes(v)) setProductsList((arr) => [...arr, v]);
+                            setProductInput("");
+                          } else if (e.key === "Backspace" && !productInput && productsList.length) {
+                            setProductsList((arr) => arr.slice(0, -1));
+                          }
+                        }}
+                        placeholder="Add product and press Enter"
+                      />
+                    </div>
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">{productsList.length} added</div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Regions (comma-separated)</label>
-                  <input
-                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
-                    value={regions}
-                    onChange={(e) => setRegions(e.target.value)}
-                  />
+                  <label className="text-sm">Regions. Type and press Enter to add</label>
+                  <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
+                    <div className="flex flex-wrap gap-1">
+                      {regionsList.map((r) => (
+                        <span key={r} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                          {r}
+                          <button type="button" onClick={() => setRegionsList((arr) => arr.filter((x) => x !== r))} className="text-primary/80 hover:text-primary">×</button>
+                        </span>
+                      ))}
+                      <input
+                        className="flex-1 min-w-[140px] h-8 bg-transparent outline-none px-2"
+                        value={regionInput}
+                        onChange={(e) => setRegionInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === ",") {
+                            e.preventDefault();
+                            const v = regionInput.trim();
+                            if (!v) return;
+                            if (!regionsList.includes(v)) setRegionsList((arr) => [...arr, v]);
+                            setRegionInput("");
+                          } else if (e.key === "Backspace" && !regionInput && regionsList.length) {
+                            setRegionsList((arr) => arr.slice(0, -1));
+                          }
+                        }}
+                        placeholder="Add region and press Enter"
+                      />
+                    </div>
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">{regionsList.length} added</div>
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm">Primary languages (comma-separated)</label>
-                  <input
-                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
-                    value={languages}
-                    onChange={(e) => setLanguages(e.target.value)}
-                  />
+                  <label className="text-sm">Primary languages. Type and press Enter to add</label>
+                  <div className="mt-1 w-full rounded-md border border-border bg-white/60 px-2 py-1">
+                    <div className="flex flex-wrap gap-1">
+                      {languagesList.map((l) => (
+                        <span key={l} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary text-xs">
+                          {l}
+                          <button type="button" onClick={() => setLanguagesList((arr) => arr.filter((x) => x !== l))} className="text-primary/80 hover:text-primary">×</button>
+                        </span>
+                      ))}
+                      <input
+                        className="flex-1 min-w-[140px] h-8 bg-transparent outline-none px-2"
+                        value={languageInput}
+                        onChange={(e) => setLanguageInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === ",") {
+                            e.preventDefault();
+                            const v = languageInput.trim();
+                            if (!v) return;
+                            if (!languagesList.includes(v)) setLanguagesList((arr) => [...arr, v]);
+                            setLanguageInput("");
+                          } else if (e.key === "Backspace" && !languageInput && languagesList.length) {
+                            setLanguagesList((arr) => arr.slice(0, -1));
+                          }
+                        }}
+                        placeholder="Add language and press Enter"
+                      />
+                    </div>
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">{languagesList.length} added</div>
                 </div>
                 <div>
                   <label className="text-sm">Twitter handle (required)</label>
