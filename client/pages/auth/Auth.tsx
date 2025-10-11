@@ -12,7 +12,16 @@ export default function AuthPage() {
   const [fullName, setFullName] = useState("");
   const [website, setWebsite] = useState("");
   const [industry, setIndustry] = useState("");
-  const [teamSize, setTeamSize] = useState("");
+  const [hqLocation, setHqLocation] = useState("");
+  const [keywords, setKeywords] = useState("");
+  const [products, setProducts] = useState("");
+  const [languages, setLanguages] = useState("");
+  const [regions, setRegions] = useState("");
+  const [twitter, setTwitter] = useState("");
+  const [youtube, setYoutube] = useState("");
+  const [reddit, setReddit] = useState("");
+  const [notifyNegative, setNotifyNegative] = useState(false);
+  const [reportsFrequency, setReportsFrequency] = useState("");
   const [accept, setAccept] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login, registerCompany } = useAuth();
@@ -22,18 +31,36 @@ export default function AuthPage() {
     e.preventDefault();
     if (
       mode === "register" &&
-      (!accept || !fullName || !website || !industry || !teamSize)
+      (!accept || !fullName || !website || !industry || !companyName || !email || !password || !twitter || !reddit)
     ) {
-      alert("Please fill all fields and accept terms.");
+      alert("Please fill all required fields and accept terms.");
       return;
+    }
+    if (mode === "register") {
+      const kw = keywords.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean);
+      if (kw.length < 5 || kw.length > 15) {
+        alert("Keywords must be between 5 and 15");
+        return;
+      }
     }
     setLoading(true);
     try {
       if (mode === "login") {
         await login(email, password);
       } else {
-        // Extra fields are currently collected for onboarding; backend will persist after DB integration
-        await registerCompany(companyName, email, password);
+        const kw = keywords.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean);
+        const prof = {
+          brandName: companyName,
+          industry,
+          hqLocation,
+          keywords: kw,
+          products: products.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean),
+          regions: regions.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean),
+          languages: languages.split(/[\,\n]/).map((x) => x.trim()).filter(Boolean),
+          socialLinks: { website, twitter, youtube, reddit },
+          alertPrefs: { notifyNegativeSpikes: notifyNegative, reportsFrequency: reportsFrequency || undefined },
+        } as any;
+        await registerCompany(companyName, email, password, prof);
       }
       nav("/dashboard");
     } catch (e) {
@@ -113,13 +140,88 @@ export default function AuthPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm">Team size</label>
+                  <label className="text-sm">Headquarters Location</label>
                   <input
                     className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
-                    value={teamSize}
-                    onChange={(e) => setTeamSize(e.target.value)}
-                    required={mode === "register"}
+                    value={hqLocation}
+                    onChange={(e) => setHqLocation(e.target.value)}
                   />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-sm">Keywords (5-15, comma-separated)</label>
+                  <input
+                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                    value={keywords}
+                    onChange={(e) => setKeywords(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-sm">Product Names (comma-separated)</label>
+                  <input
+                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                    value={products}
+                    onChange={(e) => setProducts(e.target.value)}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-sm">Regions (comma-separated)</label>
+                  <input
+                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                    value={regions}
+                    onChange={(e) => setRegions(e.target.value)}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-sm">Primary languages (comma-separated)</label>
+                  <input
+                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                    value={languages}
+                    onChange={(e) => setLanguages(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm">Twitter handle (required)</label>
+                  <input
+                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                    value={twitter}
+                    onChange={(e) => setTwitter(e.target.value)}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="text-sm">YouTube Channel</label>
+                  <input
+                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                    value={youtube}
+                    onChange={(e) => setYoutube(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm">Reddit Community (required)</label>
+                  <input
+                    className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                    value={reddit}
+                    onChange={(e) => setReddit(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="sm:col-span-2 grid sm:grid-cols-2 gap-4 items-center">
+                  <label className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                    <input type="checkbox" checked={notifyNegative} onChange={(e) => setNotifyNegative(e.target.checked)} /> Notify for spikes in negative sentiment
+                  </label>
+                  <div>
+                    <label className="text-sm">Report Frequency</label>
+                    <select
+                      className="mt-1 w-full h-10 rounded-md border border-border bg-white/60 px-3"
+                      value={reportsFrequency}
+                      onChange={(e) => setReportsFrequency(e.target.value)}
+                    >
+                      <option value="">None</option>
+                      <option value="daily">Daily</option>
+                      <option value="weekly">Weekly</option>
+                    </select>
+                  </div>
                 </div>
               </div>
             </>
