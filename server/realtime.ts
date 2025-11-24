@@ -1,6 +1,13 @@
 import { Server as IOServer } from "socket.io";
 
-export type Platform = "twitter" | "reddit" | "instagram" | "facebook" | "linkedin" | "playstore" | "forum";
+export type Platform =
+  | "twitter"
+  | "reddit"
+  | "instagram"
+  | "facebook"
+  | "linkedin"
+  | "playstore"
+  | "forum";
 
 export interface Mention {
   id: string;
@@ -28,11 +35,26 @@ export interface Summary {
   total: number;
 }
 
-export interface TrendPoint { t: number; positive: number; neutral: number; negative: number }
+export interface TrendPoint {
+  t: number;
+  positive: number;
+  neutral: number;
+  negative: number;
+}
 
-export interface PlatformBreakdown { platform: Platform; count: number }
+export interface PlatformBreakdown {
+  platform: Platform;
+  count: number;
+}
 
-export interface KeywordItem { keyword: string; count: number }
+export interface KeywordItem {
+  keyword: string;
+  count: number;
+}
+export interface LanguageItem {
+  language: string;
+  count: number;
+}
 
 let io: IOServer | null = null;
 let mockStarted = false;
@@ -40,8 +62,10 @@ let mockStarted = false;
 const mentions: Mention[] = [];
 
 // Utility
-const randomItem = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
-const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
+const randomItem = <T>(arr: T[]): T =>
+  arr[Math.floor(Math.random() * arr.length)];
+const clamp = (n: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, n));
 
 export function setIO(server: IOServer) {
   io = server;
@@ -67,17 +91,49 @@ export function getSummary(): Summary {
 export function getPlatformBreakdown(): PlatformBreakdown[] {
   const map = new Map<Platform, number>();
   for (const m of mentions) map.set(m.platform, (map.get(m.platform) || 0) + 1);
-  const platforms: Platform[] = ["twitter", "reddit", "instagram", "facebook", "linkedin", "playstore", "forum"];
+  const platforms: Platform[] = [
+    "twitter",
+    "reddit",
+    "instagram",
+    "facebook",
+    "linkedin",
+    "playstore",
+    "forum",
+  ];
   return platforms.map((p) => ({ platform: p, count: map.get(p) || 0 }));
 }
 
 export function getKeywordCloud(limit = 30): KeywordItem[] {
   const map = new Map<string, number>();
-  for (const m of mentions) for (const k of m.keywords) map.set(k, (map.get(k) || 0) + 1);
+  for (const m of mentions)
+    for (const k of m.keywords) map.set(k, (map.get(k) || 0) + 1);
   return Array.from(map.entries())
     .sort((a, b) => b[1] - a[1])
     .slice(0, limit)
     .map(([keyword, count]) => ({ keyword, count }));
+}
+
+export function getLanguageBreakdown(): LanguageItem[] {
+  const langs = [
+    "English",
+    "Spanish",
+    "Hindi",
+    "Chinese",
+    "French",
+    "German",
+    "Arabic",
+  ] as const;
+  const map = new Map<string, number>();
+  for (const l of langs) map.set(l, 0);
+  for (const m of mentions) {
+    let h = 0;
+    for (let i = 0; i < m.id.length; i++)
+      h = (h * 31 + m.id.charCodeAt(i)) >>> 0;
+    const idx = h % langs.length;
+    const lang = langs[idx];
+    map.set(lang, (map.get(lang) || 0) + 1);
+  }
+  return langs.map((l) => ({ language: l, count: map.get(l) || 0 }));
 }
 
 export function getTrends(windowMinutes = 60): TrendPoint[] {
@@ -143,7 +199,8 @@ export function startMockStream() {
   mockStarted = true;
 
   // Seed initial data
-  for (let i = 0; i < 120; i++) pushMention(makeRandomMention(Date.now() - (120 - i) * 30_000));
+  for (let i = 0; i < 120; i++)
+    pushMention(makeRandomMention(Date.now() - (120 - i) * 30_000));
 
   setInterval(() => {
     const burst = Math.random() < 0.15 ? 6 : 1 + Math.floor(Math.random() * 3);
@@ -152,14 +209,33 @@ export function startMockStream() {
 }
 
 function makeRandomMention(time?: number): Mention {
-  const platforms: Platform[] = ["twitter", "reddit", "instagram", "facebook", "linkedin", "playstore", "forum"];
+  const platforms: Platform[] = [
+    "twitter",
+    "reddit",
+    "instagram",
+    "facebook",
+    "linkedin",
+    "playstore",
+    "forum",
+  ];
   const platform = randomItem(platforms);
   const user = randomItem(sampleUsers);
   const base = Math.random() * 2 - 1; // -1..1
   const nudge = Math.random() * 0.3 - 0.15;
   const sentimentScore = clamp(base + nudge, -1, 1);
-  const sentimentLabel: Mention["sentimentLabel"] = sentimentScore > 0.2 ? "positive" : sentimentScore < -0.2 ? "negative" : "neutral";
-  const keywords = Array.from(new Set([randomItem(sampleKeywords), randomItem(sampleKeywords), randomItem(sampleKeywords)])).slice(0, 3);
+  const sentimentLabel: Mention["sentimentLabel"] =
+    sentimentScore > 0.2
+      ? "positive"
+      : sentimentScore < -0.2
+        ? "negative"
+        : "neutral";
+  const keywords = Array.from(
+    new Set([
+      randomItem(sampleKeywords),
+      randomItem(sampleKeywords),
+      randomItem(sampleKeywords),
+    ]),
+  ).slice(0, 3);
 
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -173,7 +249,8 @@ function makeRandomMention(time?: number): Mention {
       likes: Math.floor(Math.random() * 500),
       shares: Math.floor(Math.random() * 200),
       comments: Math.floor(Math.random() * 150),
-      upvotes: platform === "reddit" ? Math.floor(Math.random() * 400) : undefined,
+      upvotes:
+        platform === "reddit" ? Math.floor(Math.random() * 400) : undefined,
     },
     keywords,
   };

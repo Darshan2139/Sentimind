@@ -1,17 +1,32 @@
 import { Bar } from "react-chartjs-2";
-import { Chart as ChartJS, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from "chart.js";
+import {
+  Chart as ChartJS,
+  BarElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+} from "chart.js";
 import { useEffect, useState } from "react";
 import { api } from "@/api/client";
 import type { PlatformsResponse } from "@shared/api";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
+ChartJS.defaults.font.family = "Plus Jakarta Sans, Inter, system-ui";
 
 export function PlatformsChart() {
   const [data, setData] = useState<PlatformsResponse | null>(null);
 
   useEffect(() => {
     api.platforms().then(setData).catch(console.error);
-    const id = setInterval(() => api.platforms().then(setData).catch(() => {}), 10000);
+    const id = setInterval(
+      () =>
+        api
+          .platforms()
+          .then(setData)
+          .catch(() => {}),
+      10000,
+    );
     return () => clearInterval(id);
   }, []);
 
@@ -47,7 +62,11 @@ export function PlatformsChart() {
             responsive: true,
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: { x: { grid: { display: false } }, y: { grid: { color: "rgba(148,163,184,0.1)" } } },
+            animation: { duration: 700 },
+            scales: {
+              x: { grid: { display: false } },
+              y: { grid: { color: "rgba(148,163,184,0.1)" } },
+            },
           }}
           height={200}
         />
